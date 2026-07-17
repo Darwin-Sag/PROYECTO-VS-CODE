@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visual Studio Code — El editor de código con IA</title>
+  <link rel="icon" href="Logo.vs.code.png">
+  <meta name="description" content="Visual Studio Code es un editor de código fuente gratuito, potente y optimizado con Inteligencia Artificial.">
+  <meta name="keywords" content="VS Code, editor de código, IA, desarrollo web, programación, IDE, open source">
+  <meta name="author" content="Microsoft / Recreación Senior">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Visual Studio Code — AI Code Editor">
+  <meta property="og:description" content="Tu hogar para el desarrollo multi-agente.">
+  <meta property="og:image" content="https://code.visualstudio.com/assets/images/home-page-og.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="inicio">
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top barra-nav-personalizada">
+      <div class="container">
+
+        <a class="navbar-brand d-flex align-items-center gap-2 espaciado-estrecho" href="#inicio">
+          <img src="Logo.vs.code.png" class="marca-logo" alt="">
+          <span class="fuente-codigo fw-bold fs-6 d-none d-sm-inline">Visual Studio Code</span>
+        </a>
+
+        <button class="navbar-toggler border-0 py-1" type="button"
+          data-bs-toggle="collapse" data-bs-target="#barraPrincipal"
+          aria-controls="barraPrincipal" aria-expanded="false" aria-label="Alternar menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="barraPrincipal">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link enlace-nav active" href="#inicio">Inicio</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link enlace-nav dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                Características
+              </a>
+              <ul class="dropdown-menu menu-desplegable-oscuro border-0 shadow-lg p-2">
+                <li>
+                  <a class="dropdown-item elemento-menu small py-2" href="#agentes">
+                    <i class="bi bi-robot me-2 texto-cian"></i>Agentes IA
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item elemento-menu small py-2" href="#lenguajes">
+                    <i class="bi bi-code-slash me-2 texto-azul"></i>Lenguajes
+                  </a>
+                </li>
+                <li><hr class="dropdown-divider" style="border-color: rgba(255,255,255,0.07)"></li>
+                <li>
+                  <a class="dropdown-item elemento-menu small py-2" href="#faq">
+                    <i class="bi bi-terminal me-2 texto-verde"></i>Terminal Integrada
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link enlace-nav" href="#faq">Soporte</a>
+            </li>
+            <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+              <a href="#contacto" class="btn btn-pastilla-acento btn-sm px-4 fw-semibold">
+                <i class="bi bi-envelope me-1"></i>Contáctanos
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main style="padding-top: 72px;">
+
+    <section class="seccion-hero py-5" id="hero">
+      <div class="container py-3 py-md-5">
+
+        <div class="row justify-content-center text-center mb-4 mb-md-5">
+          <div class="col-11 col-sm-10 col-lg-8">
+            <span class="etiqueta-subtitulo fuente-codigo">Editor de código abierto con IA</span>
+            <h1 class="titulo-hero fw-bold text-white mt-3 mb-4 espaciado-estrecho">
+              Tu hogar para el<br class="d-none d-md-block">
+              <span class="texto-degradado">desarrollo multi-agente</span>
+            </h1>
+            <p class="descripcion-hero mb-5 mx-auto">
+              Construye más rápido con IA integrada, extensiones poderosas y un flujo de trabajo pensado para cada equipo.
+            </p>
+
+            <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+              <a href="#" class="btn btn-pastilla-primario px-5 py-2 fw-semibold">
+                <i class="bi bi-download me-2"></i>Descargar gratis
+              </a>
+              <a href="#agentes" class="btn btn-pastilla-contorno px-5 py-2 fw-semibold">
+                <i class="bi bi-play-circle me-2"></i>Ver en acción
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-12 col-xl-11">
+            <div class="marco-editor sombra-neon">
+              <div class="barra-titulo-editor px-3 py-2 d-flex align-items-center gap-2">
+                <span class="punto-mac" style="background:#ff5f56"></span>
+                <span class="punto-mac" style="background:#ffbd2e"></span>
+                <span class="punto-mac" style="background:#27c93f"></span>
+                <span class="fuente-codigo small texto-atenuado ms-2 d-none d-sm-inline">
+                  vscode.dev — button.ts
+                </span>
+              </div>
+              <img
+                src="Seccion-Codigo.png"
+                alt="Visual Studio Code abierto en un proyecto TypeScript"
+                class="img-fluid w-100 d-block imagen-editor"
+              >
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <section id="agentes" class="seccion-oscura py-5 borde-superior">
+      <div class="container py-4">
+        <div class="row align-items-center g-4 g-lg-5">
+
+          <div class="col-12 col-lg-5 order-2 order-lg-1">
+            <span class="etiqueta-subtitulo fuente-codigo">Inteligencia Artificial</span>
+            <h2 class="display-6 fw-bold text-white mt-3 mb-3 espaciado-estrecho">
+              Agentes que construyen para ti
+            </h2>
+            <p class="texto-descripcion mb-4">
+              La forma en que construimos software está cambiando. El desarrollo multi-agente es el núcleo de nuestro ecosistema: delega arquitecturas complejas, refactorizaciones y pruebas en bucle. Todo fluye en armonía dentro de tu espacio de trabajo.
+            </p>
+
+            <div class="tarjeta-caracteristica p-3 mb-3">
+              <div class="d-flex align-items-start gap-3">
+                <div class="icono-caracteristica">
+                  <i class="bi bi-people-fill texto-cian"></i>
+                </div>
+                <div class="flex-grow-1 min-w-0">
+                  <h6 class="fuente-codigo text-white mb-1">Colaboración Live Share</h6>
+                  <p class="texto-descripcion small mb-3">
+                    Programa en tiempo real con tu equipo. Comparte tu servidor local, terminal y cursor de forma segura.
+                  </p>
+
+                  <div id="liveShareContainer" class="d-none fuente-codigo small p-2 fondo-terminal borde-sutil rounded mb-3 d-flex align-items-center justify-content-between">
+                    <span class="texto-cian text-truncate ms-1" id="liveShareLink"></span>
+                    <button class="btn btn-sm btn-outline-light ms-2 flex-shrink-0" id="btnCopyLink" title="Copiar enlace">
+                      <i class="bi bi-clipboard"></i>
+                    </button>
+                  </div>
+
+                  <button id="btnStartLiveShare" class="btn btn-sm btn-pastilla-cian w-100 fuente-codigo">
+                    <i class="bi bi-broadcast me-1"></i>Generar enlace de sesión
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <button id="btnToggleCodeView" class="btn btn-sm btn-pastilla-contorno px-4 fw-semibold mt-1">
+              <i class="bi bi-cpu me-1"></i> Consola del Agente
+            </button>
+            <div id="simulatedCodeBox" class="mt-3 p-3 rounded marco-editor fuente-codigo texto-verde small" style="display:none;">
+              <span class="texto-atenuado">$</span> [Agente_01] Conectado al puerto 3000...<br>
+              <span class="texto-atenuado">$</span> Ejecutando pruebas unitarias de forma autónoma.
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-7 order-1 order-lg-2">
+            <div class="marco-editor sombra-neon">
+              <div class="barra-titulo-editor px-3 py-2 d-flex align-items-center gap-2">
+                <span class="punto-mac" style="background:#ff5f56"></span>
+                <span class="punto-mac" style="background:#ffbd2e"></span>
+                <span class="punto-mac" style="background:#27c93f"></span>
+                <span class="fuente-codigo small texto-atenuado ms-2 d-none d-sm-inline">
+                  batch.go — BATCH IMAGE PROCESSING
+                </span>
+              </div>
+              <img
+                src="Seccion-Agentes.jpeg"
+                alt="VS Code con panel de agentes IA ejecutando tareas en batch.go"
+                class="img-fluid w-100 d-block imagen-editor"
+              >
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="depuracion" class="seccion-profunda py-5 borde-superior">
+      <div class="container py-4">
+        <div class="row align-items-center g-4 g-lg-5">
+
+          <div class="col-12 col-lg-7 order-1">
+            <div class="marco-editor sombra-neon">
+              <div class="barra-titulo-editor px-3 py-2 d-flex align-items-center gap-2">
+                <span class="punto-mac" style="background:#ff5f56"></span>
+                <span class="punto-mac" style="background:#ffbd2e"></span>
+                <span class="punto-mac" style="background:#27c93f"></span>
+                <span class="fuente-codigo small texto-atenuado ms-2 d-none d-sm-inline">
+                  main.py — Breakpoints activos
+                </span>
+              </div>
+              <img
+                src="Seccion-Editor-Codigo.jpeg"
+                alt="Depurador de VS Code mostrando breakpoints en Python"
+                class="img-fluid w-100 d-block imagen-editor"
+              >
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-5 order-2">
+            <span class="etiqueta-subtitulo fuente-codigo">Depuración</span>
+            <h2 class="display-6 fw-bold text-white mt-3 mb-3 espaciado-estrecho">
+              Depura como un experto
+            </h2>
+            <p class="texto-descripcion mb-4">
+              Las herramientas de depuración nativas de VS Code te permiten inspeccionar variables, fijar breakpoints y recorrer el código paso a paso sin salir del editor.
+            </p>
+
+            <ul class="lista-caracteristicas">
+              <li class="elemento-lista-caracteristica">
+                <i class="bi bi-check2-circle texto-azul fs-5 flex-shrink-0"></i>
+                <span>
+                  <strong class="text-white">Breakpoints condicionales</strong> en cualquier línea del código
+                </span>
+              </li>
+              <li class="elemento-lista-caracteristica">
+                <i class="bi bi-check2-circle texto-azul fs-5 flex-shrink-0"></i>
+                <span>
+                  <strong class="text-white">Inspección en tiempo real</strong> del call stack y variables locales
+                </span>
+              </li>
+              <li class="elemento-lista-caracteristica">
+                <i class="bi bi-check2-circle texto-azul fs-5 flex-shrink-0"></i>
+                <span>
+                  <strong class="text-white">Renderizado acelerado por GPU</strong> para mayor fluidez en proyectos grandes
+                </span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="extensiones" class="seccion-oscura py-5 borde-superior">
+      <div class="container py-4">
+        <div class="row align-items-center g-4 g-lg-5">
+
+          <div class="col-12 col-lg-5 order-2 order-lg-1">
+            <span class="etiqueta-subtitulo fuente-codigo">Personalización</span>
+            <h2 class="display-6 fw-bold text-white mt-3 mb-3 espaciado-estrecho">
+              Hazlo completamente tuyo
+            </h2>
+            <p class="texto-descripcion mb-4">
+              Millones de temas, extensiones y configuraciones te esperan en el Marketplace. Desde Prettier hasta Docker, todo está a un clic de distancia.
+            </p>
+
+            <div class="row g-3">
+              <div class="col-4">
+                <div class="tarjeta-extension text-center p-3">
+                  <span class="small fuente-codigo text-white d-block mb-2">Prettier</span>
+                  <button class="btn btn-primary btn-sm rounded-pill w-100 btn-instalar">Instalar</button>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="tarjeta-extension text-center p-3">
+                  <span class="small fuente-codigo text-white d-block mb-2">ESLint</span>
+                  <button class="btn btn-primary btn-sm rounded-pill w-100 btn-instalar">Instalar</button>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="tarjeta-extension text-center p-3">
+                  <span class="small fuente-codigo text-white d-block mb-2">Docker</span>
+                  <button class="btn btn-primary btn-sm rounded-pill w-100 btn-instalar">Instalar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-7 order-1 order-lg-2">
+            <div class="marco-editor sombra-neon">
+              <div class="barra-titulo-editor px-3 py-2 d-flex align-items-center gap-2">
+                <span class="punto-mac" style="background:#ff5f56"></span>
+                <span class="punto-mac" style="background:#ffbd2e"></span>
+                <span class="punto-mac" style="background:#27c93f"></span>
+                <span class="fuente-codigo small texto-atenuado ms-2 d-none d-sm-inline">
+                  Selector de tema de color
+                </span>
+              </div>
+              <img
+                src="Seccion-Personalizable.png"
+                alt="Selector de temas de color en VS Code"
+                class="img-fluid w-100 d-block imagen-editor"
+              >
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="lenguajes" class="seccion-profunda py-5 borde-superior">
+      <div class="container py-4">
+
+        <div class="text-center mb-5">
+          <span class="etiqueta-subtitulo fuente-codigo">Compatibilidad</span>
+          <h2 class="display-6 fw-bold text-white mt-3 espaciado-estrecho">
+            Código en cualquier lenguaje
+          </h2>
+          <p class="texto-descripcion mx-auto mt-2" style="max-width: 500px;">
+            VS Code soporta prácticamente todos los lenguajes de programación principales a través del Marketplace.
+          </p>
+        </div>
+
+        <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-3 g-md-4">
+
+          <div class="col">
+            <div class="caja-icono-lenguaje">
+              <img src="Languaje-JS.png" alt="JavaScript" class="img-fluid">
+              <span>JavaScript</span>
+            </div>
+          </div>
+          <div class="col">
+            <div class="caja-icono-lenguaje">
+              <img src="Languaje-TypeScript.png" alt="TypeScript" class="img-fluid">
+              <span>TypeScript</span>
+            </div>
+          </div>
+          <div class="col">
+            <div class="caja-icono-lenguaje">
+              <img src="Languaje-Pyhton.png" alt="Python" class="img-fluid">
+              <span>Python</span>
+            </div>
+          </div>
+          <div class="col">
+            <div class="caja-icono-lenguaje">
+              <img src="Languaje-C.png" alt="C#" class="img-fluid">
+              <span>C#</span>
+            </div>
+          </div>
+          <div class="col">
+            <div class="caja-icono-lenguaje">
+              <img src="Languaje-C++.png" alt="C++" class="img-fluid">
+              <span>C++</span>
+            </div>
+          </div>
+          <div class="col">
+            <div class="caja-icono-lenguaje">
+              <img src="Languaje-Html.png" alt="HTML" class="img-fluid">
+              <span>HTML</span>
+            </div>
+          </div>
+          <div class="col">
+            <div class="caja-icono-lenguaje">
+              <img src="Languaje-Java.png" alt="Java" class="img-fluid">
+              <span>Java</span>
+            </div>
+          </div>
+          <div class="col">
+            <div class="caja-icono-lenguaje">
+              <img src="Languaje-Php.png" alt="PHP" class="img-fluid">
+              <span>PHP</span>
+            </div>
+          </div>
+          <div class="col">
+            <div class="caja-icono-lenguaje">
+              <img src="Languaje-PowerShell.png" alt="PowerShell" class="img-fluid">
+              <span>PowerShell</span>
+            </div>
+          </div>
+          <div class="col">
+            <div class="caja-icono-lenguaje">
+              <img src="Languaje-Json.png" alt="JSON" class="img-fluid">
+              <span>JSON</span>
+            </div>
+          </div>
+          <div class="col">
+            <div class="caja-icono-lenguaje">
+              <img src="Languaje-Yaml.png" alt="YAML" class="img-fluid">
+              <span>YAML</span>
+            </div>
+          </div>
+          <div class="col">
+            <div class="caja-icono-lenguaje">
+              <img src="Languaje-Markdown.png" alt="Markdown" class="img-fluid">
+              <span>Markdown</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="seccion-oscura py-5 borde-superior">
+      <div class="container py-4">
+
+        <div class="text-center mb-5">
+          <span class="etiqueta-subtitulo fuente-codigo">Bajo el capó</span>
+          <h3 class="display-6 fw-bold text-white mt-3 fuente-codigo espaciado-estrecho">
+            Arquitectura de alto rendimiento
+          </h3>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-8 col-xl-7">
+            <div class="accordion accordion-flush acordeon-personalizado" id="acordeonFAQ">
+
+              <div class="accordion-item elemento-acordeon">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed fuente-codigo fw-semibold" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                    <i class="bi bi-terminal-fill texto-azul me-3"></i>Terminal integrada y Ejecución
+                  </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#acordeonFAQ">
+                  <div class="accordion-body texto-descripcion small lh-lg">
+                    <strong class="text-white">Terminal integrada inmersiva:</strong> Ejecuta tu consola favorita directamente desde el editor sin cambiar de ventana. Soporta múltiples perfiles como zsh, bash o PowerShell con renderizado acelerado por GPU.
+                    <br><br>
+                    <strong class="text-white">Depuración avanzada:</strong> Herramientas nativas para probar tu código paso a paso. Configura breakpoints, inspecciona el call stack y manipula variables en tiempo de ejecución.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item elemento-acordeon">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed fuente-codigo fw-semibold" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                    <i class="bi bi-git texto-rojizo me-3"></i>Control de versiones local y distribuido
+                  </button>
+                </h2>
+                <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#acordeonFAQ">
+                  <div class="accordion-body texto-descripcion small lh-lg">
+                    <strong class="text-white">Gestión visual de Git:</strong> Integración total con Git para resolver conflictos, hacer commits, stashes y rebases sin tocar la línea de comandos.
+                    <br><br>
+                    <strong class="text-white">Timeline Local:</strong> Nunca pierdas tu progreso. El editor guarda un historial cronológico de todos los guardados locales en tus archivos, permitiéndote retroceder en el tiempo incluso sin un repositorio.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item elemento-acordeon">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed fuente-codigo fw-semibold" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                    <i class="bi bi-cloud-arrow-up texto-cian me-3"></i>Sincronización en la Nube
+                  </button>
+                </h2>
+                <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#acordeonFAQ">
+                  <div class="accordion-body texto-descripcion small lh-lg">
+                    <strong class="text-white">Portabilidad absoluta:</strong> Activa Settings Sync para compartir tus configuraciones, atajos de teclado, fragmentos de código, extensiones y estado de la interfaz en todos tus dispositivos.
+                    <br><br>
+                    <strong class="text-white">Espacios de trabajo remotos:</strong> Conéctate mediante SSH a contenedores o servidores distantes y edita como si los archivos estuvieran en tu propio disco duro.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item elemento-acordeon">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed fuente-codigo fw-semibold" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                    <i class="bi bi-lightning-charge texto-amarillo me-3"></i>Optimización y Rendimiento
+                  </button>
+                </h2>
+                <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#acordeonFAQ">
+                  <div class="accordion-body texto-descripcion small lh-lg">
+                    <strong class="text-white">Renderizado WebGL:</strong> El minimapa, el explorador de archivos y el renderizado de texto están optimizados con tecnologías web modernas, reduciendo el consumo de RAM y mejorando los fotogramas por segundo.
+                    <br><br>
+                    <strong class="text-white">Carga diferida:</strong> Las extensiones se inician en procesos separados (Extension Host) asegurando que ninguna extensión de terceros pueda ralentizar tu experiencia de escritura.
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="seccion-profunda py-5 borde-superior">
+      <div class="container py-5">
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-8 col-xl-7">
+
+            <div class="text-center mb-5">
+              <span class="etiqueta-subtitulo fuente-codigo">Soporte</span>
+              <h2 class="display-6 fw-bold text-white mt-3 espaciado-estrecho">Soporte Técnico</h2>
+              <p class="texto-descripcion mt-2">Abre un ticket con nuestro equipo de ingenieros o reporta un bug directamente.</p>
+            </div>
+
+            <div class="tarjeta-formulario p-4 p-md-5">
+              <form id="contactForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="inputName" class="form-label texto-atenuado fuente-codigo small">Nombre completo</label>
+                    <input type="text" class="form-control campo-formulario" id="inputName" required placeholder="Juan García">
+                    <div class="invalid-feedback fuente-codigo small">Por favor ingresa tu nombre.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="inputEmail" class="form-label texto-atenuado fuente-codigo small">Correo electrónico</label>
+                    <input type="email" class="form-control campo-formulario" id="inputEmail" required placeholder="juan@empresa.com">
+                    <div class="invalid-feedback fuente-codigo small">Ingresa un correo electrónico válido.</div>
+                  </div>
+                  <div class="col-12">
+                    <label for="inputTopic" class="form-label texto-atenuado fuente-codigo small">Área de reporte</label>
+                    <select class="form-select campo-formulario" id="inputTopic" required>
+                      <option value="" selected disabled>Selecciona un área...</option>
+                      <option value="bug">Reportar un Bug</option>
+                      <option value="feature">Solicitar nueva característica</option>
+                      <option value="account">Problemas con cuenta de sincronización</option>
+                    </select>
+                    <div class="invalid-feedback fuente-codigo small">Selecciona un área.</div>
+                  </div>
+                  <div class="col-12">
+                    <label for="inputMessage" class="form-label texto-atenuado fuente-codigo small">Mensaje / Detalles del entorno</label>
+                    <textarea class="form-control campo-formulario" id="inputMessage" rows="5" required placeholder="Describe el problema o sugerencia con el mayor detalle posible..."></textarea>
+                    <div class="invalid-feedback fuente-codigo small">Proporciona los detalles necesarios.</div>
+                  </div>
+                  <div class="col-12 mt-2 d-flex justify-content-end">
+                    <button type="submit" class="btn btn-pastilla-primario px-5 fw-bold">
+                      <i class="bi bi-send me-2"></i>Enviar Ticket
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3 p-md-4" style="z-index: 1080;">
+    <div id="systemToast" class="toast tostada-sistema align-items-center border-0 shadow-lg"
+      role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body fuente-codigo small" id="toastMessage">
+          <i class="bi bi-check2-circle fs-5 me-2 align-middle"></i> Operación completada con éxito.
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="pie-pagina pt-5 pb-3 borde-superior">
+    <div class="container">
+      <div class="row g-4 g-lg-5 mb-5">
+
+        <div class="col-12 col-sm-6 col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <div class="marca-logo marca-logo-sm">
+              <i class="bi bi-braces-asterisk"></i>
+            </div>
+            <span class="fuente-codigo fw-bold text-white">Visual Studio Code</span>
+          </div>
+          <p class="texto-descripcion small mb-4 lh-base">
+            El editor de código abierto que impulsa a millones de desarrolladores alrededor del mundo.
+          </p>
+          <div class="d-flex gap-3 fs-5">
+            <a href="#" class="enlace-social" aria-label="GitHub"><i class="bi bi-github"></i></a>
+            <a href="#" class="enlace-social" aria-label="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="enlace-social" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-sm-3 col-lg-2 offset-lg-2">
+          <p class="text-white fuente-codigo small fw-bold mb-3">Recursos</p>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-2"><a href="#" class="enlace-pie fuente-codigo small">Documentación</a></li>
+            <li class="mb-2"><a href="#" class="enlace-pie fuente-codigo small">Actualizaciones</a></li>
+            <li class="mb-2"><a href="#faq" class="enlace-pie fuente-codigo small">FAQ</a></li>
+            <li class="mb-2"><a href="#" class="enlace-pie fuente-codigo small">API Pública</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-sm-3 col-lg-2">
+          <p class="text-white fuente-codigo small fw-bold mb-3">Comunidad</p>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-2"><a href="#" class="enlace-pie fuente-codigo small">Blog</a></li>
+            <li class="mb-2"><a href="#" class="enlace-pie fuente-codigo small">Foros</a></li>
+            <li class="mb-2"><a href="#" class="enlace-pie fuente-codigo small">Eventos</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-sm-3 col-lg-2">
+          <p class="text-white fuente-codigo small fw-bold mb-3">Legal</p>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-2"><a href="#" class="enlace-pie fuente-codigo small">Privacidad</a></li>
+            <li class="mb-2"><a href="#" class="enlace-pie fuente-codigo small">Términos de Uso</a></li>
+            <li class="mb-2"><a href="#" class="enlace-pie fuente-codigo small">Licencia</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="row pt-3 borde-superior align-items-center">
+        <div class="col-12 col-md-6 text-center text-md-start mb-2 mb-md-0">
+          <p class="small texto-atenuado mb-0 fuente-codigo">
+            <i class="bi bi-microsoft me-2"></i>Microsoft Corporation
+          </p>
+        </div>
+        <div class="col-12 col-md-6 text-center text-md-end">
+          <p class="small texto-atenuado mb-0 fuente-codigo">
+            &copy; 2026. Todos los derechos reservados.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="Java Script.js"></script>
+
+</body>
+</html>
